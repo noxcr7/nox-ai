@@ -250,7 +250,11 @@ function buildReply(rawText, files) {
   if (custom) {
     return { text: custom.reply || 'تم تنفيذ أمرك الخاص.', code: custom.code || '' };
  }
-if (typeof window.NOX_BUILD === 'function') {
+if (typeof window.NOX_TOOLS === 'function') {
+    const toolRes = window.NOX_TOOLS(text);
+    if (toolRes) return toolRes;
+  }
+  if (typeof window.NOX_BUILD === 'function') {
     const built = window.NOX_BUILD(text);
     if (built) return built;
   }
