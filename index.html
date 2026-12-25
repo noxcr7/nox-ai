@@ -20,38 +20,57 @@
     </div>
   </header>
 
-  <main class="chat-wrapper">
-    <!-- شاشة الترحيب قبل أول رسالة -->
+  <main class="chat-wrapper" id="chat-wrapper">
     <div id="welcome" class="welcome">
       <h1>أهلاً بك في NOX AI</h1>
-      <p>مساعدك الخاص للبرمجة — مبني بالكامل على حسابك في GitHub.</p>
+      <p>تكلّم بالصوت، ارفق صور أو ملفات أو مجلدات، أو اطلب كود مباشر.</p>
 
       <div class="suggestions">
         <button type="button" class="chip" data-msg="اصنع لعبة">اصنع لعبة</button>
         <button type="button" class="chip" data-msg="اصنع موقع">اصنع موقع</button>
-        <button type="button" class="chip" data-msg="اصنع حاسبة">اصنع حاسبة</button>
-        <button type="button" class="chip" data-msg="علّمني html">علّمني HTML</button>
+        <button type="button" class="chip" data-msg="احسب 125 * 8">احسب 125 * 8</button>
+        <button type="button" class="chip" data-msg="كم الساعة">كم الساعة</button>
+        <button type="button" class="chip" data-msg="علّمني بايثون">علّمني بايثون</button>
       </div>
     </div>
 
-    <!-- سجل المحادثة -->
     <div id="chat-log" class="chat-log"></div>
   </main>
 
-  <!-- شريط الكتابة بالأسفل مثل ChatGPT / Gemini -->
   <footer class="composer-area">
+    <!-- معاينة المرفقات قبل الإرسال -->
+    <div id="attach-preview" class="attach-preview"></div>
+
+    <!-- قائمة اختيار المرفق -->
+    <div id="attach-menu" class="attach-menu">
+      <button type="button" id="pick-camera">📷 تصوير بالكاميرا</button>
+      <button type="button" id="pick-image">🖼️ إرفاق صورة</button>
+      <button type="button" id="pick-file">📄 إرفاق ملف</button>
+      <button type="button" id="pick-folder">📁 إرفاق مجلد</button>
+    </div>
+
+    <!-- مدخلات الملفات المخفية -->
+    <input id="input-camera" type="file" accept="image/*" capture="environment" hidden />
+    <input id="input-image" type="file" accept="image/*" multiple hidden />
+    <input id="input-file" type="file" multiple hidden />
+    <input id="input-folder" type="file" webkitdirectory multiple hidden />
+
     <form id="chat-form" class="composer">
+      <button type="button" id="attach-btn" class="icon-btn" title="إرفاق">+</button>
+
       <input
         id="chat-input"
         type="text"
-        placeholder="اسأل NOX AI أو اكتب أمراً..."
+        placeholder="اسأل NOX AI أو اضغط المايكروفون وتكلّم..."
         autocomplete="off"
       />
-      <button type="submit" id="send-btn" aria-label="إرسال">➤</button>
+
+      <button type="button" id="mic-btn" class="icon-btn" title="تسجيل صوت">🎤</button>
+      <button type="submit" id="send-btn" class="send-btn" aria-label="إرسال">➤</button>
     </form>
   </footer>
 
-  <!-- نافذة إضافة الأوامر/الردود الخاصة -->
+  <!-- نافذة الأوامر الخاصة -->
   <div id="cmds-modal" class="modal-bg">
     <div class="modal">
       <div class="modal-head">
@@ -59,14 +78,14 @@
         <button id="close-cmds-btn" type="button">إغلاق</button>
       </div>
 
-      <label>إذا كتبت:</label>
-      <input id="new-trigger" type="text" placeholder="مثال: شلونك" />
+      <label>إذا كتبت أو قلت:</label>
+      <input id="new-trigger" type="text" placeholder="مثال: اصنع بوت" />
 
       <label>يردّ عليّ NOX AI:</label>
-      <textarea id="new-reply" rows="3" placeholder="مثال: هلا بيك! جاهز للبرمجة وياك."></textarea>
+      <textarea id="new-reply" rows="3" placeholder="اكتب الرد اللي تريده..."></textarea>
 
-      <label>كود اختياري (يظهر كبطاقة داخل المحادثة فقط إذا أضفته):</label>
-      <textarea id="new-code" rows="4" class="ltr" placeholder="اتركه فارغاً إذا كان الرد نص فقط"></textarea>
+      <label>كود اختياري:</label>
+      <textarea id="new-code" rows="4" class="ltr" placeholder="اتركه فارغاً إذا رد نصي فقط"></textarea>
 
       <button id="save-cmd-btn" type="button" class="btn-primary">حفظ الأمر</button>
 
