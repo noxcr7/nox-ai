@@ -249,8 +249,12 @@ function buildReply(rawText, files) {
   const custom = customCommands.find(c => q.includes(c.trigger.toLowerCase()));
   if (custom) {
     return { text: custom.reply || 'تم تنفيذ أمرك الخاص.', code: custom.code || '' };
+ }
+if (typeof window.NOX_BUILD === 'function') {
+    const built = window.NOX_BUILD(text);
+    if (built) return built;
   }
-// فحص الردود العامة من ملف brain.js
+  // فحص الردود العامة من ملف brain.js
 if (typeof window.NOX_FIND === 'function') {
     const match = window.NOX_FIND(text);
     if (match) return { text: match.reply, code: match.code || '' };
