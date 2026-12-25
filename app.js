@@ -254,6 +254,10 @@ if (typeof window.NOX_CODER === 'function') {
   const coded = window.NOX_CODER(text);
   if (coded) return coded;
 }
+if (typeof window.NOX_ENGINE === 'function') {
+  const eng = window.NOX_ENGINE(text);
+  if (eng) return eng;
+}
   if (typeof window.NOX_TOOLS === 'function') {
     const toolRes = window.NOX_TOOLS(text);
     if (toolRes) return toolRes;
