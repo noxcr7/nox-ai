@@ -16,7 +16,21 @@ let history = getJSON(CHAT_KEY, []);
 let pendingFiles = []; // { name, size, type, dataUrl?, lines? }
 let isGenerating = false;
 let stopFlag = false;
+// ===== نظام الأونر (المالك) والمستخدمين =====
+const OWNER_KEY = 'nox_ai_is_owner';
+const OWNER_PIN = '2026'; // غيّر هذا الرمز السري برقم خاص فيك
+const openCmdsBtn = document.getElementById('open-cmds-btn');
 
+function isOwner() {
+  try { return localStorage.getItem(OWNER_KEY) === '1'; } catch (e) { return false; }
+}
+
+function updateOwnerUI() {
+  if (openCmdsBtn) {
+    openCmdsBtn.style.display = isOwner() ? 'inline-flex' : 'none';
+  }
+}
+updateOwnerUI();
 const welcomeEl = document.getElementById('welcome');
 const chatLog = document.getElementById('chat-log');
 const chatWrapper = document.getElementById('chat-wrapper');
