@@ -226,7 +226,13 @@ function buildReply(rawText, files) {
   if (custom) {
     return { text: custom.reply || 'تم تنفيذ أمرك الخاص.', code: custom.code || '' };
   }
-
+// فحص الردود العامة من ملف brain.js
+  if (Array.isArray(window.NOX_BRAIN)) {
+    const match = window.NOX_BRAIN.find(item =>
+      item.keys.some(k => q.includes(k.toLowerCase()))
+    );
+    if (match) return { text: match.reply, code: match.code || '' };
+  }
   // حاسبة ذكية فورية
   if (q.startsWith('احسب') || /^[0-9+\-*/().\s]+$/.test(text)) {
     const expr = text.replace(/احسب|كم يساوي|يساوي/g, '').replace(/[^0-9+\-*/().]/g, '');
