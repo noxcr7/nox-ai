@@ -356,15 +356,69 @@ document.getElementById('new-chat-btn').addEventListener('click', () => {
   showToast('بدأنا محادثة جديدة');
 });
 
-// ===== المايكروفون (الصوت → نص) =====
+// ===== المايكروفون الحقيقي + موجات اهتزاز الصوت =====
 const micBtn = document.getElementById('mic-btn');
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+// إنشاء شريط موجات الصوت تلقائياً فوق مربع الكتابة
+const waveBar = document.createElement('div');
+waveBar.className = 'voice-wave';
+waveBar.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><small>أسمعك الآن... تكلّم</small>';
+chatForm.parentNode.insertBefore(waveBar, chatForm);
+const waveDots = waveBar.querySelectorAll('span');
+
 let recognition = null;
 let isRecording = false;
+let micStream = null;
+let audioCtx = null;
+let rafId = null;
+
+async function startWave() {
+  waveBar.classList.add('active');
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(micStream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    function animate() {
+      analyser.getByteFrequencyData(data);
+      waveDots.forEach((bar, i) => {
+        const val = data[i * 2] || 0;
+        const h = Math.max(6, Math.min(26, Math.round((val / 255) * 28)));
+        bar.style.height = h + 'px';
+      });
+      rafId = requestAnimationFrame(animate);
+    }
+    animate();
+  } catch (e) {
+    // إذا لم يعمل المحلل، تتحرك الموجات بشكل خفيف كإشارة للاستماع
+    waveDots.forEach((bar, i) => {
+      bar.style.height = (10 + (i % 3) * 6) + 'px';
+    });
+  }
+}
+
+function stopWave() {
+  waveBar.classList.remove('active');
+  if (rafId) cancelAnimationFrame(rafId);
+  if (micStream) {
+    micStream.getTracks().forEach(t => t.stop());
+    micStream = null;
+  }
+  if (audioCtx) {
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+  }
+  waveDots.forEach(bar => { bar.style.height = '6px'; });
+}
 
 if (SpeechRec) {
   recognition = new SpeechRec();
-  recognition.lang = 'ar-IQ';
+  recognition.lang = 'ar-SA'; // مدعومة بأغلب المتصفحات أكثر من ar-IQ
   recognition.interimResults = true;
   recognition.continuous = false;
 
@@ -375,25 +429,50 @@ if (SpeechRec) {
     }
     chatInput.value = transcript;
   };
-  recognition.onerror = () => {
-    isRecording = false;
-    micBtn.classList.remove('recording');
-    showToast('تأكد من السماح بالمايكروفون');
+
+  recognition.onerror = event => {
+    const code = event.error || '';
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      showToast('الصلاحية مرفوضة من إعدادات المتصفح');
+    } else if (code === 'no-speech') {
+      showToast('ما سمعت صوت، قرّب المايك وحاول مرة ثانية');
+    } else if (code === 'network') {
+      showToast('التعرف على الصوت يحتاج إنترنت في المتصفح');
+    } else if (code === 'audio-capture') {
+      showToast('ماكو مايكروفون متصل أو شغال');
+    } else {
+      showToast('خطأ بالمايك: ' + code);
+    }
+    stopAllMic();
   };
+
   recognition.onend = () => {
-    isRecording = false;
-    micBtn.classList.remove('recording');
+    stopAllMic();
   };
 }
 
+function stopAllMic() {
+  isRecording = false;
+  micBtn.classList.remove('recording');
+  stopWave();
+}
+
 micBtn.addEventListener('click', () => {
-  if (!recognition) return showToast('متصفحك لا يدعم تحويل الصوت لنص (جرّب Chrome)');
+  if (!recognition) {
+    return showToast('متصفحك لا يدعم تحويل الصوت لنص — استخدم Chrome أو Edge');
+  }
   if (isRecording) {
     recognition.stop();
+    stopAllMic();
   } else {
     isRecording = true;
     micBtn.classList.add('recording');
-    try { recognition.start(); } catch (e) {}
+    startWave();
+    try {
+      recognition.start();
+    } catch (e) {
+      stopAllMic();
+    }
   }
 });
 
