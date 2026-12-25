@@ -3,121 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مُبرمِج — NOX AI</title>
+  <title>NOX AI — مُبرمِج</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="brand">
-      <div class="logo">&lt;/&gt;</div>
-      <div>
-        <h1>مُبرمِج <span class="tag">NOX AI</span></h1>
-        <p>منصتي الخاصة للبرمجة — 100% من الصفر</p>
-      </div>
+      <div class="logo">N</div>
+      <span>NOX AI</span>
     </div>
 
-    <div class="topbar-actions">
-      <span class="status">محلي وآمن</span>
-      <button id="open-cmds-btn" type="button">أوامري</button>
+    <div class="actions">
+      <button id="new-chat-btn" type="button">محادثة جديدة</button>
+      <button id="open-cmds-btn" type="button" class="btn-outline">أوامري</button>
     </div>
   </header>
 
-  <!-- أزرار التنقل للموبايل -->
-  <nav class="mobile-tabs">
-    <button type="button" class="m-tab active" data-target="panel-chat">الأوامر</button>
-    <button type="button" class="m-tab" data-target="panel-code">الكود</button>
-    <button type="button" class="m-tab" data-target="panel-preview">المعاينة</button>
-  </nav>
+  <main class="chat-wrapper">
+    <!-- شاشة الترحيب قبل أول رسالة -->
+    <div id="welcome" class="welcome">
+      <h1>أهلاً بك في NOX AI</h1>
+      <p>مساعدك الخاص للبرمجة — مبني بالكامل على حسابك في GitHub.</p>
 
-  <!-- مساحة العمل الرئيسية -->
-  <main class="workspace">
-
-    <!-- القسم 1: محرك الأوامر -->
-    <section id="panel-chat" class="panel show">
-      <div class="panel-head">
-        <h2>محرك الأوامر</h2>
-        <button id="clear-chat-btn" type="button" class="btn-small">مسح</button>
+      <div class="suggestions">
+        <button type="button" class="chip" data-msg="اصنع لعبة">اصنع لعبة</button>
+        <button type="button" class="chip" data-msg="اصنع موقع">اصنع موقع</button>
+        <button type="button" class="chip" data-msg="اصنع حاسبة">اصنع حاسبة</button>
+        <button type="button" class="chip" data-msg="علّمني html">علّمني HTML</button>
       </div>
+    </div>
 
-      <div id="chat-log" class="chat-log"></div>
-
-      <div class="quick-chips">
-        <button type="button" class="chip" data-cmd="اصنع لعبة">اصنع لعبة</button>
-        <button type="button" class="chip" data-cmd="اصنع موقع">اصنع موقع</button>
-        <button type="button" class="chip" data-cmd="اصنع حاسبة">اصنع حاسبة</button>
-        <button type="button" class="chip" data-cmd="اصنع مهام">اصنع مهام</button>
-        <button type="button" class="chip" data-cmd="الأوامر">الأوامر</button>
-      </div>
-
-      <form id="cmd-form" class="chat-form">
-        <input
-          id="cmd-input"
-          type="text"
-          placeholder="اكتب أمرك هنا... (مثال: اصنع لعبة)"
-          autocomplete="off"
-        />
-        <button type="submit" class="btn-primary">نفّذ</button>
-      </form>
-    </section>
-
-    <!-- القسم 2: محرر الكود -->
-    <section id="panel-code" class="panel">
-      <div class="panel-head">
-        <h2>محرر الكود</h2>
-        <div class="head-btns">
-          <button id="run-btn" type="button" class="btn-small btn-green">تشغيل</button>
-          <button id="copy-btn" type="button" class="btn-small">نسخ</button>
-          <button id="download-btn" type="button" class="btn-small">تحميل</button>
-        </div>
-      </div>
-
-      <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
-    </section>
-
-    <!-- القسم 3: المعاينة الحية -->
-    <section id="panel-preview" class="panel">
-      <div class="panel-head">
-        <h2>المعاينة المباشرة</h2>
-        <button id="reload-btn" type="button" class="btn-small">إعادة تشغيل</button>
-      </div>
-
-      <iframe
-        id="preview-frame"
-        class="preview-frame"
-        title="معاينة المشروع"
-        sandbox="allow-scripts allow-forms allow-modals"
-      ></iframe>
-    </section>
-
+    <!-- سجل المحادثة -->
+    <div id="chat-log" class="chat-log"></div>
   </main>
 
-  <!-- نافذة إضافة الأوامر الخاصة -->
+  <!-- شريط الكتابة بالأسفل مثل ChatGPT / Gemini -->
+  <footer class="composer-area">
+    <form id="chat-form" class="composer">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="اسأل NOX AI أو اكتب أمراً..."
+        autocomplete="off"
+      />
+      <button type="submit" id="send-btn" aria-label="إرسال">➤</button>
+    </form>
+  </footer>
+
+  <!-- نافذة إضافة الأوامر/الردود الخاصة -->
   <div id="cmds-modal" class="modal-bg">
     <div class="modal">
-      <div class="panel-head">
+      <div class="modal-head">
         <h2>أوامري الخاصة</h2>
-        <button id="close-cmds-btn" type="button" class="btn-small">إغلاق</button>
+        <button id="close-cmds-btn" type="button">إغلاق</button>
       </div>
 
-      <div class="modal-body">
-        <label>كلمة الأمر</label>
-        <input id="new-trigger" type="text" placeholder="مثال: اصنع مطعم" />
+      <label>إذا كتبت:</label>
+      <input id="new-trigger" type="text" placeholder="مثال: شلونك" />
 
-        <label>الرد اللي يظهر لك</label>
-        <input id="new-reply" type="text" placeholder="مثال: جهزت لك موقع مطعم!" />
+      <label>يردّ عليّ NOX AI:</label>
+      <textarea id="new-reply" rows="3" placeholder="مثال: هلا بيك! جاهز للبرمجة وياك."></textarea>
 
-        <label>الكود الكامل</label>
-        <textarea id="new-code" rows="6" class="ltr" placeholder="<!DOCTYPE html>..."></textarea>
+      <label>كود اختياري (يظهر كبطاقة داخل المحادثة فقط إذا أضفته):</label>
+      <textarea id="new-code" rows="4" class="ltr" placeholder="اتركه فارغاً إذا كان الرد نص فقط"></textarea>
 
-        <div class="modal-actions">
-          <button id="use-current-code" type="button" class="btn-small">خذ الكود الحالي</button>
-          <button id="save-cmd-btn" type="button" class="btn-primary">حفظ الأمر</button>
-        </div>
+      <button id="save-cmd-btn" type="button" class="btn-primary">حفظ الأمر</button>
 
-        <div id="custom-list" class="custom-list"></div>
-      </div>
+      <div id="custom-list" class="custom-list"></div>
     </div>
   </div>
 
