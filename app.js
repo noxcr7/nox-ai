@@ -251,10 +251,8 @@ function buildReply(rawText, files) {
     return { text: custom.reply || 'تم تنفيذ أمرك الخاص.', code: custom.code || '' };
   }
 // فحص الردود العامة من ملف brain.js
-  if (Array.isArray(window.NOX_BRAIN)) {
-    const match = window.NOX_BRAIN.find(item =>
-      item.keys.some(k => q.includes(k.toLowerCase()))
-    );
+if (typeof window.NOX_FIND === 'function') {
+    const match = window.NOX_FIND(text);
     if (match) return { text: match.reply, code: match.code || '' };
   }
   // حاسبة ذكية فورية
