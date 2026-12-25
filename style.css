@@ -487,3 +487,36 @@ button:active { transform: scale(0.96); }
 }
 
 .toast.show { display: block; }
+/* موجات الصوت الحية أثناء التسجيل */
+.voice-wave {
+  max-width: 780px;
+  margin: 0 auto 8px;
+  height: 36px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(124, 111, 246, 0.14);
+  border: 1px solid rgba(124, 111, 246, 0.4);
+  border-radius: 999px;
+  padding: 0 16px;
+}
+
+.voice-wave.active {
+  display: flex;
+}
+
+.voice-wave span {
+  width: 4px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a5b4fc, #c084fc);
+  transition: height 0.08s ease;
+}
+
+.voice-wave small {
+  margin-right: 10px;
+  font-size: 12px;
+  color: #c7d2fe;
+  font-weight: 700;
+}
