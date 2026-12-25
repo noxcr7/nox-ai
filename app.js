@@ -222,7 +222,17 @@ async function streamBotReply(text, codeText = '') {
 function buildReply(rawText, files) {
   const text = rawText.trim();
   const q = text.toLowerCase();
-
+// أمر تفعيل وضع الأونر (لا تخبر به أحداً)
+  if (text === `/owner ${OWNER_PIN}`) {
+    try { localStorage.setItem(OWNER_KEY, '1'); } catch (e) {}
+    updateOwnerUI();
+    return { text: 'أهلاً بك يا أونر! تم تفعيل صلاحياتك وإظهار زر «أوامري» لك وحدك.' };
+  }
+  if (q === '/logout') {
+    try { localStorage.removeItem(OWNER_KEY); } catch (e) {}
+    updateOwnerUI();
+    return { text: 'تم التحويل إلى وضع المستخدم العادي.' };
+  }
   // تحليل المرفقات إذا وُجدت
   if (files.length && !text) {
     const summary = files.map(f => {
@@ -317,14 +327,24 @@ function buildReply(rawText, files) {
     };
   }
 
-  let extraFileNote = '';
-  if (files.length) {
-    extraFileNote = `\n\n(وصلني أيضاً ${files.length} مرفق بنجاح)`;
+let extraFileNote = files.length ? `\n\n(وصلني ${files.length} مرفق بنجاح)` : '';
+
+  // إذا كنت إنت الأونر فقط
+  if (isOwner()) {
+    return {
+      text: `ماكو رد مبرمج لهذا السؤال بعد — تقدر تضيفه هسه من زر «أوامري» أو داخل ملف brain.js.${extraFileNote}`
+    };
   }
 
-  return {
-    text: `وصلني كلامك: «${text}». حالياً NOX AI يشتغل محلياً 100% بدون أي ربط خارجي — تقدر تعلّمني الرد اللي تريده فوراً من زر "أوامري" بالأعلى حتى أجاوبك عليه كل مرة!${extraFileNote}`
-  };
+  // رد طبيعي وذكي للمستخدمين العاديين (يصرف الموضوع بلطف)
+  const userFallbacks = [
+    'سؤال حلو! حالياً أركز أكثر على البرمجة، الألعاب، الحسابات، والمعلومات العامة — شنو تحب نجرّب سوا؟',
+    'تقدر تسألني عن البرمجة، تصنع لعبة أو موقع، تطلب مني أحسب لك شي، أو نحكي بأي موضوع عام ثاني!',
+    'خلينا نجرب شي أقدر أفيدك بيه فوراً: أكتبلك كود، أشرحلك HTML/Python، أو أعطيك نكتة ونصيحة؟',
+    'ممكن نغيّر الاتجاه شوية؟ قولي إذا تريد كود جاهز، معلومة عامة، أو احسب لك عملية حسابية.'
+  ];
+  const pick = userFallbacks[Math.floor(Math.random() * userFallbacks.length)];
+  return { text: pick + extraFileNote };
 }
 
 // ===== إرسال الرسالة =====
