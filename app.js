@@ -249,30 +249,10 @@ function buildReply(rawText, files) {
   const custom = customCommands.find(c => q.includes(c.trigger.toLowerCase()));
   if (custom) {
     return { text: custom.reply || 'تم تنفيذ أمرك الخاص.', code: custom.code || '' };
- }
-if (typeof window.NOX_CODER === 'function') {
-  const coded = window.NOX_CODER(text);
-  if (coded) return coded;
-}
-if (window.NOX_BOTMASTER) {
-  const bm = window.NOX_BOTMASTER(text);
-  if (bm) return bm;
-}
-  if (typeof window.NOX_CMD120 === 'function') {
-  const c = window.NOX_CMD120(text);
-  if (c) return c;
 }
 if (window.NOX_MEGAPACK) {
   const mp = window.NOX_MEGAPACK(text);
   if (mp) return mp;
-}
-  if (typeof window.NOX_QUIZ === 'function') {
-  const qz = window.NOX_QUIZ(text);
-  if (qz) return qz;
-}
-if (window.NOX_ASSISTANT) {
-  const as = window.NOX_ASSISTANT(text);
-  if (as) return as;
 }
   if (window.NOX_WEBSTUDIO) {
   const ws = window.NOX_WEBSTUDIO(text);
@@ -282,21 +262,9 @@ if (window.NOX_ASSISTANT) {
   const web = window.NOX_WEB(text);
   if (web) return web;
 }
-  if (typeof window.NOX_ENGINE === 'function') {
-  const eng = window.NOX_ENGINE(text);
-  if (eng) return eng;
-}
   if (typeof window.NOX_TOOLS === 'function') {
     const toolRes = window.NOX_TOOLS(text);
     if (toolRes) return toolRes;
-  }
-if (typeof window.NOX_CODER === 'function') {
-    const coderRes = window.NOX_CODER(text);
-    if (coderRes) return coderRes;
-  }
-if (window.NOX_WEBMASTER) {
-  const wm = window.NOX_WEBMASTER(text);
-  if (wm) return wm;
 }
   if (typeof window.NOX_BUILD === 'function') {
     const built = window.NOX_BUILD(text);
