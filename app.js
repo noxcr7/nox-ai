@@ -258,6 +258,10 @@ if (typeof window.NOX_CMD120 === 'function') {
   const c = window.NOX_CMD120(text);
   if (c) return c;
 }
+if (window.NOX_MEGAPACK) {
+  const mp = window.NOX_MEGAPACK(text);
+  if (mp) return mp;
+}
   if (typeof window.NOX_QUIZ === 'function') {
   const qz = window.NOX_QUIZ(text);
   if (qz) return qz;
