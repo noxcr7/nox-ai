@@ -261,6 +261,10 @@ if (window.NOX_MEGAPACK) {
   if (typeof window.NOX_WEB === 'function') {
   const web = window.NOX_WEB(text);
   if (web) return web;
+  }
+if (window.NOX_PLUGINS) {
+  const pl = window.NOX_PLUGINS(text);
+  if (pl) return pl;
 }
   if (typeof window.NOX_TOOLS === 'function') {
     const toolRes = window.NOX_TOOLS(text);
