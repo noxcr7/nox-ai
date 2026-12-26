@@ -270,7 +270,11 @@ if (window.NOX_MEGAPACK) {
   const qz = window.NOX_QUIZ(text);
   if (qz) return qz;
 }
-if (window.NOX_WEBSTUDIO) {
+if (window.NOX_ASSISTANT) {
+  const as = window.NOX_ASSISTANT(text);
+  if (as) return as;
+}
+  if (window.NOX_WEBSTUDIO) {
   const ws = window.NOX_WEBSTUDIO(text);
   if (ws) return ws;
 }
