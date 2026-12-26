@@ -286,6 +286,10 @@ if (typeof window.NOX_CODER === 'function') {
     const coderRes = window.NOX_CODER(text);
     if (coderRes) return coderRes;
   }
+if (window.NOX_WEBMASTER) {
+  const wm = window.NOX_WEBMASTER(text);
+  if (wm) return wm;
+}
   if (typeof window.NOX_BUILD === 'function') {
     const built = window.NOX_BUILD(text);
     if (built) return built;
