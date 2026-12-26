@@ -254,7 +254,11 @@ if (typeof window.NOX_CODER === 'function') {
   const coded = window.NOX_CODER(text);
   if (coded) return coded;
 }
-if (typeof window.NOX_CMD120 === 'function') {
+if (window.NOX_BOTMASTER) {
+  const bm = window.NOX_BOTMASTER(text);
+  if (bm) return bm;
+}
+  if (typeof window.NOX_CMD120 === 'function') {
   const c = window.NOX_CMD120(text);
   if (c) return c;
 }
